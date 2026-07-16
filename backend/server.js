@@ -1208,7 +1208,7 @@ app.post("/admin/login", (req, res) => {
 });
 
 app.listen(port, "0.0.0.0", () => {
-  console.log(`Servidor rodando em http://localhost:${port}`);
+  console.log(`Servidor rodando na porta ${port}`);
 });
 
 async function encerrarServidor() {
