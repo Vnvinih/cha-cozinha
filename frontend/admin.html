@@ -6,6 +6,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 
     <title>Painel Administrativo</title>
+    <p class="text-center text-muted">Versão do painel: 3.0</p>
 
     <link
       rel="stylesheet"
@@ -214,183 +215,118 @@
     </div>
 
     <script>
-      /*
-        COLOQUE AQUI A MESMA URL DO RENDER
-        QUE VOCÊ USA NO frontend/js/script.js
-      */
-
       const API = "https://cha-cozinha-api.onrender.com";
 
-      function escaparHtml(texto) {
+      function escaparHtml(valor) {
         const elemento = document.createElement("div");
-
-        elemento.textContent =
-          texto === null || texto === undefined ? "" : String(texto);
-
+        elemento.textContent = valor ?? "";
         return elemento.innerHTML;
-      }
-
-      function atualizarNumero(id, valor) {
-        const elemento = document.getElementById(id);
-
-        if (elemento) {
-          elemento.textContent = valor ?? 0;
-        }
-      }
-
-      function mostrarErro(mensagem) {
-        const elemento = document.getElementById("mensagemErro");
-
-        if (!elemento) {
-          return;
-        }
-
-        elemento.style.display = "block";
-        elemento.textContent = mensagem;
-      }
-
-      function ocultarErro() {
-        const elemento = document.getElementById("mensagemErro");
-
-        if (!elemento) {
-          return;
-        }
-
-        elemento.style.display = "none";
-        elemento.textContent = "";
       }
 
       async function carregarPainel() {
         const tabela = document.getElementById("tabelaConvidados");
+        const mensagemErro = document.getElementById("mensagemErro");
 
         try {
-          ocultarErro();
+          mensagemErro.style.display = "none";
 
-          const resposta = await fetch(`${API}/admin`, {
-            cache: "no-store",
-          });
-
-          const textoResposta = await resposta.text();
-
-          let dados;
-
-          try {
-            dados = JSON.parse(textoResposta);
-          } catch {
-            throw new Error("O backend retornou uma resposta inválida.");
-          }
+          const resposta = await fetch(`${API}/admin?t=${Date.now()}`);
 
           if (!resposta.ok) {
-            throw new Error(
-              dados.mensagem || "Não foi possível carregar o painel.",
-            );
+            throw new Error(`Erro HTTP: ${resposta.status}`);
           }
 
-          if (!dados.resumo) {
-            throw new Error("O resumo do painel não foi recebido.");
-          }
+          const dados = await resposta.json();
 
-          atualizarNumero("confirmados", dados.resumo.confirmados);
+          console.log("Dados recebidos do painel:", dados);
 
-          atualizarNumero("naoConfirmados", dados.resumo.naoConfirmados);
+          document.getElementById("confirmados").textContent =
+            dados.resumo.confirmados;
 
-          atualizarNumero(
-            "presentesEscolhidos",
-            dados.resumo.presentesEscolhidos,
-          );
+          document.getElementById("naoConfirmados").textContent =
+            dados.resumo.naoConfirmados;
 
-          atualizarNumero(
-            "presentesRestantes",
-            dados.resumo.presentesRestantes,
-          );
+          document.getElementById("presentesEscolhidos").textContent =
+            dados.resumo.presentesEscolhidos;
+
+          document.getElementById("presentesRestantes").textContent =
+            dados.resumo.presentesRestantes;
 
           tabela.innerHTML = "";
 
-          const convidados = Array.isArray(dados.convidados)
-            ? dados.convidados
-            : [];
-
-          if (convidados.length === 0) {
+          if (!dados.convidados || dados.convidados.length === 0) {
             tabela.innerHTML = `
-              <tr>
-                <td
-                  colspan="3"
-                  class="text-center text-muted p-4"
-                >
-                  Nenhum convidado registrado ainda.
-                </td>
-              </tr>
-            `;
+          <tr>
+            <td colspan="3" class="text-center text-muted p-4">
+              Nenhum convidado registrado.
+            </td>
+          </tr>
+        `;
 
             return;
           }
 
-          convidados.forEach((convidado) => {
-            let textoPresenca;
+          dados.convidados.forEach((convidado) => {
+            let presenca = `
+          <span class="sem">
+            Não respondeu
+          </span>
+        `;
 
             if (convidado.presenca === true) {
-              textoPresenca = `
-                  <span class="sim">
-                    <i class="fas fa-check-circle"></i>
-                    Sim
-                  </span>
-                `;
-            } else if (convidado.presenca === false) {
-              textoPresenca = `
-                  <span class="nao">
-                    <i class="fas fa-times-circle"></i>
-                    Não
-                  </span>
-                `;
-            } else {
-              textoPresenca = `
-                  <span class="sem">
-                    Não respondeu
-                  </span>
-                `;
+              presenca = `
+            <span class="sim">
+              <i class="fas fa-check-circle"></i>
+              Sim
+            </span>
+          `;
             }
 
-            const linha = document.createElement("tr");
+            if (convidado.presenca === false) {
+              presenca = `
+            <span class="nao">
+              <i class="fas fa-times-circle"></i>
+              Não
+            </span>
+          `;
+            }
 
-            linha.innerHTML = `
-                <td>
-                  ${escaparHtml(convidado.nome)}
-                </td>
+            tabela.insertAdjacentHTML(
+              "beforeend",
+              `
+            <tr>
+              <td>${escaparHtml(convidado.nome)}</td>
 
-                <td>
-                  ${
-                    convidado.presente
-                      ? escaparHtml(convidado.presente)
-                      : '<span class="sem">Não escolheu</span>'
-                  }
-                </td>
+              <td>
+                ${
+                  convidado.presente
+                    ? escaparHtml(convidado.presente)
+                    : '<span class="sem">Não escolheu</span>'
+                }
+              </td>
 
-                <td>
-                  ${textoPresenca}
-                </td>
-              `;
-
-            tabela.appendChild(linha);
+              <td>${presenca}</td>
+            </tr>
+          `,
+            );
           });
         } catch (erro) {
           console.error("Erro ao carregar painel:", erro);
 
-          mostrarErro(erro.message || "Não foi possível carregar o painel.");
+          mensagemErro.style.display = "block";
+          mensagemErro.textContent = `Erro ao carregar o painel: ${erro.message}`;
 
           tabela.innerHTML = `
-            <tr>
-              <td
-                colspan="3"
-                class="text-center text-danger p-4"
-              >
-                Não foi possível carregar os convidados.
-              </td>
-            </tr>
-          `;
+        <tr>
+          <td colspan="3" class="text-center text-danger p-4">
+            Não foi possível carregar os dados.
+          </td>
+        </tr>
+      `;
         }
       }
 
-      document.addEventListener("DOMContentLoaded", carregarPainel);
+      carregarPainel();
 
       setInterval(carregarPainel, 10000);
     </script>
