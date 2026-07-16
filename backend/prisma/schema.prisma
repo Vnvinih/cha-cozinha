@@ -1,0 +1,40 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+}
+
+model Presente {
+  id           Int               @id @default(autoincrement())
+  nome         String            @unique
+  descricao    String?
+  icone        String?
+  limite       Int               @default(1)
+  ativo        Boolean           @default(true)
+  criadoEm     DateTime          @default(now())
+  atualizadoEm DateTime          @updatedAt
+  escolhas     EscolhaPresente[]
+}
+
+model EscolhaPresente {
+  id              Int      @id @default(autoincrement())
+  nomeConvidado   String
+  nomeNormalizado String   @unique
+  presenteId      Int
+  dataEscolha     DateTime @default(now())
+
+  presente Presente @relation(fields: [presenteId], references: [id], onDelete: Cascade)
+
+  @@index([presenteId])
+}
+
+model ConfirmacaoPresenca {
+  id               Int      @id @default(autoincrement())
+  nomeConvidado    String
+  nomeNormalizado  String   @unique
+  presenca         Boolean
+  dataConfirmacao  DateTime @default(now())
+  dataAtualizacao  DateTime @updatedAt
+}

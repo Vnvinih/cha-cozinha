@@ -1,0 +1,489 @@
+<!doctype html>
+<html lang="pt-br">
+  <head>
+    <meta charset="utf-8" />
+
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+
+    <link
+      href="https://fonts.googleapis.com/css2?family=Great+Vibes&display=swap"
+      rel="stylesheet"
+    />
+
+    <link
+      rel="stylesheet"
+      href="https://stackpath.bootstrapcdn.com/bootstrap/4.1.3/css/bootstrap.min.css"
+    />
+
+    <link
+      rel="stylesheet"
+      href="https://use.fontawesome.com/releases/v5.15.4/css/all.css"
+    />
+
+    <link rel="stylesheet" href="css/estilo.css" />
+
+    <title>Chá de Cozinha</title>
+  </head>
+
+  <body>
+    <div
+      id="telaCarregamento"
+      class="tela-carregamento"
+      aria-label="Carregando o site"
+    >
+      <div class="carregamento-conteudo">
+        <div class="carregamento-icone">
+          <i class="fas fa-gift"></i>
+        </div>
+
+        <h2>Chá de Cozinha</h2>
+
+        <p>Preparando tudo com carinho...</p>
+
+        <div class="carregamento-pontos">
+          <span></span>
+          <span></span>
+          <span></span>
+        </div>
+      </div>
+    </div>
+
+    <header>
+      <nav class="navbar navbar-expand-md navbar-light fixed-top navbar-custom">
+        <div class="container">
+          <a href="#home" class="navbar-brand logo logo-estilizada">
+            <span class="logo-icone">
+              <i class="fas fa-heart"></i>
+            </span>
+
+            <span class="logo-texto"> Bem-Vinda! </span>
+
+            <span class="logo-detalhe"></span>
+          </a>
+
+          <button
+            class="navbar-toggler"
+            type="button"
+            data-toggle="collapse"
+            data-target="#nav-principal"
+            aria-controls="nav-principal"
+            aria-expanded="false"
+            aria-label="Abrir menu"
+          >
+            <i class="fas fa-bars"></i>
+          </button>
+
+          <div class="collapse navbar-collapse" id="nav-principal">
+            <ul class="navbar-nav ml-auto">
+              <li class="nav-item">
+                <a href="#presentes" class="nav-link"> Presentes </a>
+              </li>
+
+              <li class="nav-item">
+                <a href="#lista" class="nav-link"> Escolhidos </a>
+              </li>
+
+              <li class="nav-item">
+                <a href="#paleta" class="nav-link"> Paleta de cores </a>
+              </li>
+
+              <li class="nav-item">
+                <a href="#confirmacao" class="nav-link"> Confirmar presença </a>
+              </li>
+
+              <li class="nav-item">
+                <a href="#local" class="nav-link"> Local </a>
+              </li>
+            </ul>
+          </div>
+        </div>
+      </nav>
+    </header>
+
+    <main>
+      <section id="home" class="d-flex">
+        <div class="particulas-home" aria-hidden="true">
+          <span class="particula particula-1">
+            <i class="fas fa-heart"></i>
+          </span>
+
+          <span class="particula particula-2">
+            <i class="fas fa-star"></i>
+          </span>
+
+          <span class="particula particula-3">
+            <i class="fas fa-gift"></i>
+          </span>
+
+          <span class="particula particula-4">
+            <i class="fas fa-heart"></i>
+          </span>
+
+          <span class="particula particula-5">
+            <i class="fas fa-star"></i>
+          </span>
+
+          <span class="particula particula-6">
+            <i class="fas fa-utensils"></i>
+          </span>
+        </div>
+
+        <div class="container align-self-center text-center">
+          <div class="conteudo-home animar-entrada">
+            <p class="subtitulo-home">Você é nossa convidada especial</p>
+
+            <h1>Chá de Cozinha</h1>
+
+            <p class="descricao-home">
+              Escolha um presente, confirme sua presença e nos ajude a organizar
+              tudo com muito carinho.
+            </p>
+
+            <a href="#presentes" class="btn btn-custom">
+              <i class="fas fa-gift mr-2"></i>
+              Ver presentes
+            </a>
+          </div>
+        </div>
+      </section>
+
+      <section id="presentes">
+        <div class="container">
+          <div class="cabecalho-secao text-center animar-scroll">
+            <span class="icone-secao">
+              <i class="fas fa-gift"></i>
+            </span>
+
+            <h2>Lista de presentes</h2>
+
+            <p>
+              Cada convidado pode escolher apenas um presente. Alguns itens
+              podem ser escolhidos por mais de uma pessoa.
+            </p>
+          </div>
+
+          <div
+            id="carousel-presentes"
+            class="carousel slide"
+            data-ride="carousel"
+            data-interval="false"
+          >
+            <div class="carousel-inner" id="carouselItens"></div>
+
+            <a
+              class="carousel-control-prev"
+              href="#carousel-presentes"
+              role="button"
+              data-slide="prev"
+            >
+              <span class="controle-carousel">
+                <i class="fas fa-angle-left"></i>
+              </span>
+
+              <span class="sr-only"> Presente anterior </span>
+            </a>
+
+            <a
+              class="carousel-control-next"
+              href="#carousel-presentes"
+              role="button"
+              data-slide="next"
+            >
+              <span class="controle-carousel">
+                <i class="fas fa-angle-right"></i>
+              </span>
+
+              <span class="sr-only"> Próximo presente </span>
+            </a>
+          </div>
+        </div>
+      </section>
+
+      <section id="lista">
+        <div class="container">
+          <div class="cabecalho-secao text-center animar-scroll">
+            <span class="icone-secao">
+              <i class="fas fa-check-circle"></i>
+            </span>
+
+            <h2>Presentes já escolhidos</h2>
+
+            <p>Aqui aparecem apenas os presentes escolhidos.</p>
+          </div>
+
+          <div id="listaPresentes" class="lista-escolhidos"></div>
+        </div>
+      </section>
+
+      <section id="paleta">
+        <div class="container text-center">
+          <div class="cabecalho-secao animar-scroll">
+            <span class="icone-secao">
+              <i class="fas fa-palette"></i>
+            </span>
+
+            <h2>Paleta de cores dos presentes</h2>
+
+            <p class="texto-paleta">
+              Para deixar tudo combinando, estas são as cores de preferência
+              para os presentes.
+            </p>
+          </div>
+
+          <div class="paleta-imagem animar-scroll">
+            <img
+              src="imagens/paleta-cores.png.png"
+              alt="Paleta de cores desejadas para os presentes"
+              class="img-fluid"
+            />
+          </div>
+        </div>
+      </section>
+
+      <section id="confirmacao">
+        <div class="container">
+          <div class="cabecalho-secao text-center animar-scroll">
+            <span class="icone-secao">
+              <i class="fas fa-calendar-check"></i>
+            </span>
+
+            <h2>Confirme sua presença</h2>
+
+            <p>
+              Sua confirmação é muito importante para organizarmos tudo com
+              carinho.
+            </p>
+          </div>
+
+          <div class="card-confirmacao animar-scroll">
+            <div class="form-group">
+              <label for="nomeConfirmacao"> Seu nome completo: </label>
+
+              <input
+                type="text"
+                id="nomeConfirmacao"
+                class="form-control"
+                placeholder="Exemplo: Maria da Silva"
+                maxlength="100"
+              />
+            </div>
+
+            <p class="pergunta-confirmacao">Você estará presente no evento?</p>
+
+            <div class="opcoes-presenca">
+              <label class="opcao-presenca">
+                <input type="radio" name="presenca" value="Sim" />
+
+                <span class="opcao-conteudo">
+                  <i class="fas fa-check-circle"></i>
+
+                  <span>
+                    <strong>Sim</strong>
+                    <small>Estarei presente</small>
+                  </span>
+                </span>
+              </label>
+
+              <label class="opcao-presenca">
+                <input type="radio" name="presenca" value="Não" />
+
+                <span class="opcao-conteudo">
+                  <i class="fas fa-times-circle"></i>
+
+                  <span>
+                    <strong>Não</strong>
+                    <small>Não poderei comparecer</small>
+                  </span>
+                </span>
+              </label>
+            </div>
+
+            <button
+              type="button"
+              class="btn btn-confirmar-presenca"
+              onclick="confirmarPresenca()"
+            >
+              <i class="fas fa-calendar-check mr-2"></i>
+              Confirmar resposta
+            </button>
+
+            <div id="mensagemConfirmacao" class="mensagem-confirmacao"></div>
+          </div>
+        </div>
+      </section>
+
+      <section id="local">
+        <div class="container">
+          <div class="cabecalho-secao text-center animar-scroll">
+            <span class="icone-secao">
+              <i class="fas fa-map-marker-alt"></i>
+            </span>
+
+            <h2>Local do evento</h2>
+
+            <p>Confira abaixo a data, o horário e como chegar ao local.</p>
+          </div>
+
+          <div class="card-local animar-scroll">
+            <div class="informacao-local">
+              <i class="far fa-calendar-alt"></i>
+
+              <div>
+                <strong>Data</strong>
+                <p>06/09/2026</p>
+              </div>
+            </div>
+
+            <div class="informacao-local">
+              <i class="far fa-clock"></i>
+
+              <div>
+                <strong>Horário</strong>
+                <p>10:00hr</p>
+              </div>
+            </div>
+
+            <div class="informacao-local">
+              <i class="fas fa-map-marker-alt"></i>
+
+              <div>
+                <strong>Endereço</strong>
+
+                <p id="enderecoEvento">Consulte a localização no mapa abaixo</p>
+              </div>
+            </div>
+
+            <a
+              href="https://maps.app.goo.gl/XSbCNws2xSV8s5dd8"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="btn btn-abrir-mapa"
+            >
+              <i class="fas fa-directions"></i>
+              Abrir rota no Google Maps
+            </a>
+          </div>
+
+          <div class="mapa-evento animar-scroll">
+            <iframe
+              src="https://www.google.com/maps?q=-8.2754277,-35.0411236&z=17&output=embed"
+              title="Mapa do local do evento"
+              loading="lazy"
+              allowfullscreen
+              referrerpolicy="no-referrer-when-downgrade"
+            ></iframe>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer>
+      <div class="container">
+        <p>
+          Feito com carinho para um momento especial
+          <span>♥</span>
+        </p>
+      </div>
+    </footer>
+
+    <div
+      class="modal fade"
+      id="modalPresente"
+      tabindex="-1"
+      role="dialog"
+      aria-labelledby="tituloModal"
+      aria-hidden="true"
+    >
+      <div class="modal-dialog modal-dialog-centered" role="document">
+        <div class="modal-content modal-custom">
+          <div class="modal-header">
+            <div>
+              <p class="modal-subtitulo">Você escolheu:</p>
+
+              <h5 class="modal-title" id="tituloModal">Confirmar presente</h5>
+            </div>
+
+            <button
+              type="button"
+              class="close"
+              data-dismiss="modal"
+              aria-label="Fechar"
+            >
+              <span aria-hidden="true"> &times; </span>
+            </button>
+          </div>
+
+          <div class="modal-body">
+            <div class="modal-icone-presente">
+              <i class="fas fa-gift"></i>
+            </div>
+
+            <h4 id="presenteSelecionado"></h4>
+
+            <label for="nomeConvidado"> Digite seu nome completo: </label>
+
+            <input
+              type="text"
+              id="nomeConvidado"
+              class="form-control"
+              placeholder="Exemplo: Maria da Silva"
+              maxlength="100"
+            />
+
+            <small class="form-text text-muted">
+              Cada convidado pode escolher apenas um presente.
+            </small>
+          </div>
+
+          <div class="modal-footer">
+            <button type="button" class="btn btn-cancelar" data-dismiss="modal">
+              Cancelar
+            </button>
+
+            <button
+              type="button"
+              class="btn btn-escolher"
+              onclick="salvarPresente()"
+            >
+              <i class="fas fa-check mr-2"></i>
+              Confirmar escolha
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div
+      id="toast"
+      class="toast-custom"
+      role="status"
+      aria-live="polite"
+      aria-atomic="true"
+    >
+      <i id="toastIcon" class="fas fa-check-circle"></i>
+
+      <span id="toastTexto"></span>
+
+      <button
+        type="button"
+        id="toastFechar"
+        class="toast-fechar"
+        aria-label="Fechar notificação"
+      >
+        &times;
+      </button>
+    </div>
+
+    <script src="https://code.jquery.com/jquery-3.3.1.slim.min.js"></script>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/popper.js/1.14.3/umd/popper.min.js"></script>
+
+    <script src="https://stackpath.bootstrapcdn.com/bootstrap/4.1.3/js/bootstrap.min.js"></script>
+
+    <script src="js/script.js"></script>
+  </body>
+</html>
