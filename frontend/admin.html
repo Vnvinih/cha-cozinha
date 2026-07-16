@@ -142,54 +142,84 @@
     </div>
 
     <script>
-      const API = "http://localhost:3000";
+      const API = "https://cha-cozinha-api.onrender.com";
 
       async function carregar() {
-        const resposta = await fetch(API + "/admin");
-
-        const dados = await resposta.json();
-
-        document.getElementById("confirmados").innerText =
-          dados.resumo.confirmados;
-
-        document.getElementById("naoConfirmados").innerText =
-          dados.resumo.naoConfirmados;
-
-        document.getElementById("presentesEscolhidos").innerText =
-          dados.resumo.presentesEscolhidos;
-
-        document.getElementById("presentesRestantes").innerText =
-          dados.resumo.presentesRestantes;
-
         const tbody = document.getElementById("tabelaConvidados");
 
-        tbody.innerHTML = "";
+        try {
+          const resposta = await fetch(`${API}/admin`);
 
-        dados.convidados.forEach((c) => {
-          tbody.innerHTML += `
+          const tipoConteudo = resposta.headers.get("content-type") || "";
 
+          if (!tipoConteudo.includes("application/json")) {
+            throw new Error("O servidor retornou uma resposta inválida.");
+          }
+
+          const dados = await resposta.json();
+
+          if (!resposta.ok) {
+            throw new Error(
+              dados.mensagem || "Não foi possível carregar o painel.",
+            );
+          }
+
+          document.getElementById("confirmados").innerText =
+            dados.resumo.confirmados;
+
+          document.getElementById("naoConfirmados").innerText =
+            dados.resumo.naoConfirmados;
+
+          document.getElementById("presentesEscolhidos").innerText =
+            dados.resumo.presentesEscolhidos;
+
+          document.getElementById("presentesRestantes").innerText =
+            dados.resumo.presentesRestantes;
+
+          tbody.innerHTML = "";
+
+          if (dados.convidados.length === 0) {
+            tbody.innerHTML = `
         <tr>
+          <td colspan="3" class="text-center text-muted">
+            Nenhum convidado registrado ainda.
+          </td>
+        </tr>
+      `;
 
-            <td>${c.nome}</td>
+            return;
+          }
 
-            <td>${c.presente ?? "-"}</td>
+          dados.convidados.forEach((convidado) => {
+            tbody.innerHTML += `
+        <tr>
+          <td>${convidado.nome}</td>
 
-            <td>
+          <td>${convidado.presente ?? "-"}</td>
 
+          <td>
             ${
-              c.presenca === true
+              convidado.presenca === true
                 ? '<span class="sim">✅ Sim</span>'
-                : c.presenca === false
+                : convidado.presenca === false
                   ? '<span class="nao">❌ Não</span>'
                   : '<span class="sem">-</span>'
             }
-
-            </td>
-
+          </td>
         </tr>
+      `;
+          });
+        } catch (erro) {
+          console.error("Erro ao carregar painel:", erro);
 
-        `;
-        });
+          tbody.innerHTML = `
+      <tr>
+        <td colspan="3" class="text-center text-danger">
+          ${erro.message}
+        </td>
+      </tr>
+    `;
+        }
       }
 
       carregar();
