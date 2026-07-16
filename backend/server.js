@@ -1075,40 +1075,6 @@ app.get("/confirmacoes", async (request, response) => {
   }
 });
 
-app.post("/presentes-iniciais", async (request, response) => {
-  try {
-    const resultados = [];
-
-    for (const presente of presentesIniciais) {
-      const resultado = await prisma.presente.upsert({
-        where: {
-          nome: presente.nome,
-        },
-        update: {
-          descricao: presente.descricao,
-          icone: presente.icone,
-          limite: presente.limite,
-        },
-        create: presente,
-      });
-
-      resultados.push(resultado);
-    }
-
-    return response.status(201).json({
-      mensagem: "Lista de presentes cadastrada ou atualizada com sucesso.",
-      total: resultados.length,
-      presentes: resultados,
-    });
-  } catch (erro) {
-    console.error("Erro ao cadastrar presentes:", erro);
-
-    return response.status(500).json({
-      mensagem: "Erro ao cadastrar a lista de presentes.",
-    });
-  }
-});
-
 app.get("/admin", async (request, response) => {
   try {
     // Todos os presentes
