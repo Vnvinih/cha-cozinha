@@ -1,4 +1,4 @@
-const API_URL = "http://localhost:3000";
+const API_URL = "https://cha-cozinha-api.onrender.com";
 
 let presentes = [];
 let presenteAtual = null;
