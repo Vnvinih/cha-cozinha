@@ -2,7 +2,9 @@
 <html lang="pt-BR">
   <head>
     <meta charset="UTF-8" />
+
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
     <title>Painel Administrativo</title>
 
     <link
@@ -19,6 +21,12 @@
       body {
         background: #f5faf6;
         font-family: Arial, Helvetica, sans-serif;
+        color: #3d4d3d;
+      }
+
+      .container {
+        padding-top: 50px;
+        padding-bottom: 50px;
       }
 
       h1 {
@@ -26,20 +34,37 @@
         font-weight: bold;
       }
 
+      .btn-voltar {
+        margin-bottom: 30px;
+        border: none;
+        background: #5e8c61;
+      }
+
+      .btn-voltar:hover {
+        background: #476f4b;
+      }
+
       .card-resumo {
+        height: 100%;
+        margin-bottom: 20px;
+        padding: 25px 15px;
         border: none;
         border-radius: 18px;
-        padding: 25px;
+        background: white;
         text-align: center;
         box-shadow: 0 8px 20px rgba(0, 0, 0, 0.08);
-        margin-bottom: 20px;
-        background: white;
+      }
+
+      .card-resumo i {
+        color: #5e8c61;
+        font-size: 30px;
       }
 
       .card-resumo h2 {
+        margin: 12px 0 8px;
         color: #5e8c61;
         font-size: 42px;
-        margin: 10px 0;
+        font-weight: bold;
       }
 
       .card-resumo p {
@@ -48,10 +73,17 @@
         font-weight: bold;
       }
 
-      table {
-        background: white;
-        border-radius: 15px;
+      .tabela-container {
+        margin-top: 35px;
         overflow: hidden;
+        border-radius: 15px;
+        background: white;
+        box-shadow: 0 8px 20px rgba(0, 0, 0, 0.08);
+      }
+
+      table {
+        margin-bottom: 0 !important;
+        background: white;
       }
 
       thead {
@@ -60,12 +92,12 @@
       }
 
       .sim {
-        color: green;
+        color: #27833b;
         font-weight: bold;
       }
 
       .nao {
-        color: red;
+        color: #c53f3f;
         font-weight: bold;
       }
 
@@ -73,13 +105,35 @@
         color: #999;
       }
 
-      .container {
-        padding-top: 50px;
-        padding-bottom: 50px;
+      #mensagemErro {
+        display: none;
+        margin-top: 25px;
+        padding: 16px;
+        border-radius: 12px;
+        background: #f8d7da;
+        color: #842029;
+        text-align: center;
+        font-weight: bold;
       }
 
-      .btn-voltar {
-        margin-bottom: 30px;
+      .carregando {
+        padding: 30px !important;
+        color: #657565;
+        text-align: center;
+      }
+
+      @media (max-width: 768px) {
+        .container {
+          padding-top: 30px;
+        }
+
+        h1 {
+          font-size: 30px;
+        }
+
+        .card-resumo h2 {
+          font-size: 36px;
+        }
       }
     </style>
   </head>
@@ -87,46 +141,57 @@
   <body>
     <div class="container">
       <a href="index.html" class="btn btn-success btn-voltar">
-        ← Voltar para o site
+        <i class="fas fa-arrow-left mr-2"></i>
+        Voltar para o site
       </a>
 
       <h1 class="mb-5 text-center">Painel Administrativo</h1>
 
       <div class="row">
-        <div class="col-md-3">
+        <div class="col-6 col-md-3 mb-4">
           <div class="card-resumo">
-            <i class="fas fa-user-check fa-2x"></i>
+            <i class="fas fa-user-check"></i>
+
             <h2 id="confirmados">0</h2>
+
             <p>Confirmados</p>
           </div>
         </div>
 
-        <div class="col-md-3">
+        <div class="col-6 col-md-3 mb-4">
           <div class="card-resumo">
-            <i class="fas fa-user-times fa-2x"></i>
+            <i class="fas fa-user-times"></i>
+
             <h2 id="naoConfirmados">0</h2>
+
             <p>Não irão</p>
           </div>
         </div>
 
-        <div class="col-md-3">
+        <div class="col-6 col-md-3 mb-4">
           <div class="card-resumo">
-            <i class="fas fa-gift fa-2x"></i>
+            <i class="fas fa-gift"></i>
+
             <h2 id="presentesEscolhidos">0</h2>
+
             <p>Presentes escolhidos</p>
           </div>
         </div>
 
-        <div class="col-md-3">
+        <div class="col-6 col-md-3 mb-4">
           <div class="card-resumo">
-            <i class="fas fa-box-open fa-2x"></i>
+            <i class="fas fa-box-open"></i>
+
             <h2 id="presentesRestantes">0</h2>
+
             <p>Presentes restantes</p>
           </div>
         </div>
       </div>
 
-      <div class="table-responsive mt-4">
+      <div id="mensagemErro"></div>
+
+      <div class="table-responsive tabela-container">
         <table class="table table-bordered table-hover">
           <thead>
             <tr>
@@ -136,27 +201,84 @@
             </tr>
           </thead>
 
-          <tbody id="tabelaConvidados"></tbody>
+          <tbody id="tabelaConvidados">
+            <tr>
+              <td colspan="3" class="carregando">
+                <i class="fas fa-spinner fa-spin mr-2"></i>
+                Carregando dados...
+              </td>
+            </tr>
+          </tbody>
         </table>
       </div>
     </div>
 
     <script>
+      /*
+        COLOQUE AQUI A MESMA URL DO RENDER
+        QUE VOCÊ USA NO frontend/js/script.js
+      */
+
       const API = "https://cha-cozinha-api.onrender.com";
 
-      async function carregar() {
-        const tbody = document.getElementById("tabelaConvidados");
+      function escaparHtml(texto) {
+        const elemento = document.createElement("div");
+
+        elemento.textContent =
+          texto === null || texto === undefined ? "" : String(texto);
+
+        return elemento.innerHTML;
+      }
+
+      function atualizarNumero(id, valor) {
+        const elemento = document.getElementById(id);
+
+        if (elemento) {
+          elemento.textContent = valor ?? 0;
+        }
+      }
+
+      function mostrarErro(mensagem) {
+        const elemento = document.getElementById("mensagemErro");
+
+        if (!elemento) {
+          return;
+        }
+
+        elemento.style.display = "block";
+        elemento.textContent = mensagem;
+      }
+
+      function ocultarErro() {
+        const elemento = document.getElementById("mensagemErro");
+
+        if (!elemento) {
+          return;
+        }
+
+        elemento.style.display = "none";
+        elemento.textContent = "";
+      }
+
+      async function carregarPainel() {
+        const tabela = document.getElementById("tabelaConvidados");
 
         try {
-          const resposta = await fetch(`${API}/admin`);
+          ocultarErro();
 
-          const tipoConteudo = resposta.headers.get("content-type") || "";
+          const resposta = await fetch(`${API}/admin`, {
+            cache: "no-store",
+          });
 
-          if (!tipoConteudo.includes("application/json")) {
-            throw new Error("O servidor retornou uma resposta inválida.");
+          const textoResposta = await resposta.text();
+
+          let dados;
+
+          try {
+            dados = JSON.parse(textoResposta);
+          } catch {
+            throw new Error("O backend retornou uma resposta inválida.");
           }
-
-          const dados = await resposta.json();
 
           if (!resposta.ok) {
             throw new Error(
@@ -164,67 +286,113 @@
             );
           }
 
-          document.getElementById("confirmados").innerText =
-            dados.resumo.confirmados;
+          if (!dados.resumo) {
+            throw new Error("O resumo do painel não foi recebido.");
+          }
 
-          document.getElementById("naoConfirmados").innerText =
-            dados.resumo.naoConfirmados;
+          atualizarNumero("confirmados", dados.resumo.confirmados);
 
-          document.getElementById("presentesEscolhidos").innerText =
-            dados.resumo.presentesEscolhidos;
+          atualizarNumero("naoConfirmados", dados.resumo.naoConfirmados);
 
-          document.getElementById("presentesRestantes").innerText =
-            dados.resumo.presentesRestantes;
+          atualizarNumero(
+            "presentesEscolhidos",
+            dados.resumo.presentesEscolhidos,
+          );
 
-          tbody.innerHTML = "";
+          atualizarNumero(
+            "presentesRestantes",
+            dados.resumo.presentesRestantes,
+          );
 
-          if (dados.convidados.length === 0) {
-            tbody.innerHTML = `
-        <tr>
-          <td colspan="3" class="text-center text-muted">
-            Nenhum convidado registrado ainda.
-          </td>
-        </tr>
-      `;
+          tabela.innerHTML = "";
+
+          const convidados = Array.isArray(dados.convidados)
+            ? dados.convidados
+            : [];
+
+          if (convidados.length === 0) {
+            tabela.innerHTML = `
+              <tr>
+                <td
+                  colspan="3"
+                  class="text-center text-muted p-4"
+                >
+                  Nenhum convidado registrado ainda.
+                </td>
+              </tr>
+            `;
 
             return;
           }
 
-          dados.convidados.forEach((convidado) => {
-            tbody.innerHTML += `
-        <tr>
-          <td>${convidado.nome}</td>
+          convidados.forEach((convidado) => {
+            let textoPresenca;
 
-          <td>${convidado.presente ?? "-"}</td>
-
-          <td>
-            ${
-              convidado.presenca === true
-                ? '<span class="sim">✅ Sim</span>'
-                : convidado.presenca === false
-                  ? '<span class="nao">❌ Não</span>'
-                  : '<span class="sem">-</span>'
+            if (convidado.presenca === true) {
+              textoPresenca = `
+                  <span class="sim">
+                    <i class="fas fa-check-circle"></i>
+                    Sim
+                  </span>
+                `;
+            } else if (convidado.presenca === false) {
+              textoPresenca = `
+                  <span class="nao">
+                    <i class="fas fa-times-circle"></i>
+                    Não
+                  </span>
+                `;
+            } else {
+              textoPresenca = `
+                  <span class="sem">
+                    Não respondeu
+                  </span>
+                `;
             }
-          </td>
-        </tr>
-      `;
+
+            const linha = document.createElement("tr");
+
+            linha.innerHTML = `
+                <td>
+                  ${escaparHtml(convidado.nome)}
+                </td>
+
+                <td>
+                  ${
+                    convidado.presente
+                      ? escaparHtml(convidado.presente)
+                      : '<span class="sem">Não escolheu</span>'
+                  }
+                </td>
+
+                <td>
+                  ${textoPresenca}
+                </td>
+              `;
+
+            tabela.appendChild(linha);
           });
         } catch (erro) {
           console.error("Erro ao carregar painel:", erro);
 
-          tbody.innerHTML = `
-      <tr>
-        <td colspan="3" class="text-center text-danger">
-          ${erro.message}
-        </td>
-      </tr>
-    `;
+          mostrarErro(erro.message || "Não foi possível carregar o painel.");
+
+          tabela.innerHTML = `
+            <tr>
+              <td
+                colspan="3"
+                class="text-center text-danger p-4"
+              >
+                Não foi possível carregar os convidados.
+              </td>
+            </tr>
+          `;
         }
       }
 
-      carregar();
+      document.addEventListener("DOMContentLoaded", carregarPainel);
 
-      setInterval(carregar, 5000);
+      setInterval(carregarPainel, 10000);
     </script>
   </body>
 </html>
